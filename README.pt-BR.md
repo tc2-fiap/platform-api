@@ -15,7 +15,7 @@ docker compose up --build
 
 ## Rodando como parte do sistema
 
-Implantado pelo chart Helm do [`orchestration`](https://github.com/tc2-fiap/orchestration) junto com os outros cinco serviços de backend e o frontend. Alcançado através do Ingress compartilhado em `/api/platform/*`. Precisa de seu próprio `ServiceAccount` + `Role` namespaced (`get`/`list`/`watch` em `pods`, só no namespace `fiap-games` — sem `ClusterRole`, já que cada `Pod` já carrega o próprio node em `spec.nodeName`) — veja `k8s/templates/rbac.yaml`, os únicos recursos RBAC em todo o sistema.
+Implantado pelo chart Helm do [`orchestration`](https://github.com/tc2-fiap/orchestration) junto com os outros serviços e o frontend. Alcançado através do API Gateway Kong (a entrada única) em `/api/platform/*`. Precisa de seu próprio `ServiceAccount` + `Role` namespaced (`get`/`list`/`watch` em `pods`, só no namespace `fiap-games` — sem `ClusterRole`, já que cada `Pod` já carrega o próprio node em `spec.nodeName`) — veja `k8s/templates/rbac.yaml`, os únicos recursos RBAC em todo o sistema.
 
 ## O que tem aqui
 
