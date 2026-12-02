@@ -9,7 +9,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       Swagger__Enabled: "true"   # standalone development only; off in the cluster (notes.md 110)
-      Jwt__Secret: ${JWT_SECRET:?JWT_SECRET must be set}
+      Jwt__PublicKeyPem: ${JWT_PUBLIC_KEY_PEM:?JWT_PUBLIC_KEY_PEM must be set}
       Jwt__Issuer: FiapGames
       Jwt__Audience: FiapGames.Client
       Jwt__ExpiryMinutes: "60"
