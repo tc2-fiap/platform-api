@@ -8,6 +8,7 @@ services:
       - "8086:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      Swagger__Enabled: "true"   # standalone development only; off in the cluster (notes.md 110)
       Jwt__Secret: ${JWT_SECRET:?JWT_SECRET must be set}
       Jwt__Issuer: FiapGames
       Jwt__Audience: FiapGames.Client

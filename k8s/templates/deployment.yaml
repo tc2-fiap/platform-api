@@ -18,11 +18,14 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 1654
+        seccompProfile:
+          type: RuntimeDefault
       serviceAccountName: platform-api
       containers:
         - name: platform-api
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
           resources:
@@ -37,6 +40,8 @@ spec:
           ports:
             - containerPort: 8080
           env:
+            - name: HOME
+              value: /tmp
             - name: ASPNETCORE_ENVIRONMENT
               value: "Production"
             - name: RabbitMq__Host
@@ -81,6 +86,9 @@ spec:
                   key: JWT_EXPIRY_MINUTES
             - name: Kubernetes__Namespace
               value: {{ .Values.kubernetes.namespace | quote }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           readinessProbe:
             httpGet:
               path: /health
@@ -93,3 +101,6 @@ spec:
               port: 8080
             initialDelaySeconds: 20
             periodSeconds: 10
+      volumes:
+        - name: tmp
+          emptyDir: {}
