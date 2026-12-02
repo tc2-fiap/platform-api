@@ -28,6 +28,8 @@ Implantado pelo chart Helm do [`orchestration`](https://github.com/tc2-fiap/orch
 cd tests/FiapGames.Platform.Tests && dotnet test
 ```
 
+Os testes de integração sobem Postgres (e, no catálogo, MongoDB; nas notificações, DynamoDB Local) de verdade por Testcontainers, então precisam de **Docker** com acesso ao socket; sem ele são pulados com uma mensagem. A forma que roda em qualquer máquina, e mede a cobertura, é `scripts/test-all.sh` no repositório `orchestration` (ver [`TEST_COVERAGE.md`](https://github.com/tc2-fiap/documentation/blob/main/test-coverage/TEST_COVERAGE.md)).
+
 ## Documentação
 
 Arquitetura completa, contratos de eventos e o registro de decisões de todo o projeto vivem no repositório `documentation` — [`github.com/tc2-fiap/documentation`](https://github.com/tc2-fiap/documentation).
